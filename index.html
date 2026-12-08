@@ -20,8 +20,8 @@ const e=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"
 fetch("products.json?t="+Date.now()).then(r=>r.json()).then(d=>{P=d;draw()}).catch(()=>{l.textContent="Mahsulotlar yuklanmadi"});
 function draw(){const f=s.value.toLowerCase();
 l.innerHTML=P.filter(x=>x.n.toLowerCase().includes(f)).map(x=>{const n=c[x.id]||0,out=x.q<1;
-return `<div class="c">${x.img?`<img src="${e(x.img)}">`:`<div class="ph"></div>`}<div class="i"><b>${e(x.n)}</b><br>${fmt(x.p)} so'm<br><small>${out?"Tugagan":"Qoldi: "+x.q}</small></div>${out?"":`<div class="q"><button onclick="a(${x.id},-1)">-</button><span>${n}</span><button onclick="a(${x.id},1)">+</button></div>`}</div>`}).join("")||"<p>Hech narsa topilmadi</p>"}
-function a(id,d){const x=P.find(i=>i.id==id);c[id]=Math.min(x.q,Math.max(0,(c[id]||0)+d));draw();tot()}
+return `<div class="c">${x.img?`<img src="${e(x.img)}">`:`<div class="ph"></div>`}<div class="i"><b>${e(x.n)}</b><br>${fmt(x.p)} so'm<br><small>${out?"Tugagan":"Qoldi: "+x.q}</small></div>${out?"":`<div class="q"><button onclick="add(${x.id},-1)">-</button><span>${n}</span><button onclick="add(${x.id},1)">+</button></div>`}</div>`}).join("")||"<p>Hech narsa topilmadi</p>"}
+function add(id,d){const x=P.find(i=>i.id==id);c[id]=Math.min(x.q,Math.max(0,(c[id]||0)+d));draw();tot()}
 function tot(){let t=0;P.forEach(x=>t+=(c[x.id]||0)*x.p);b.textContent="Buyurtma berish — "+fmt(t)+" so'm"}
 s.oninput=draw;
 b.onclick=()=>{const o=P.filter(x=>c[x.id]).map(x=>({id:x.id,q:c[x.id]}));
