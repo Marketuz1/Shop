@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>Shop</title>
+<style>body{font-family:sans-serif;margin:0;padding:12px 12px 90px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}h3{margin:16px 0 6px}.r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #8884}.q button{width:34px;height:34px;font-size:18px;border:0;border-radius:8px}.q span{display:inline-block;min-width:26px;text-align:center}input{width:100%;box-sizing:border-box;padding:10px;margin:4px 0;font-size:16px}#b{position:fixed;bottom:0;left:0;right:0;padding:14px;border:0;background:#2481cc;color:#fff;font-size:17px}</style></head><body>
+<div id="l"></div>
+<h3>Ma'lumotlaringiz</h3>
+<input id="n" placeholder="Ism"><input id="p" placeholder="Telefon" type="tel"><input id="a" placeholder="Manzil">
+<button id="b">Buyurtma berish</button>
+<script>
+const T=window.Telegram.WebApp;T.expand();
+const D=[["Mahsulotlar",[["Sim 2.5mm (metr)",5000],["Rozetka",15000]]],["Xizmatlar",[["O'rnatish",100000],["Yetkazib berish",30000]]]];
+const c={};let h="";
+D.forEach(([g,it],i)=>{h+="<h3>"+g+"</h3>";it.forEach(([m,pr],j)=>{const k=i+"_"+j;c[k]=0;h+=`<div class=r><div>${m}<br><small>${pr} so'm</small></div><div class=q><button onclick="s('${k}',-1)">-</button><span id=q${k}>0</span><button onclick="s('${k}',1)">+</button></div></div>`})});
+l.innerHTML=h;
+function s(k,d){c[k]=Math.max(0,c[k]+d);document.getElementById("q"+k).textContent=c[k];t()}
+function t(){let x=0;for(const k in c){const[i,j]=k.split("_");x+=c[k]*D[i][1][j][1]}b.textContent="Buyurtma berish — "+x+" so'm"}
+b.onclick=()=>{const o=[];for(const k in c)if(c[k]){const[i,j]=k.split("_"),e=D[i][1][j];o.push({n:e[0],p:e[1],q:c[k],g:D[i][0]})}
+if(!o.length||!n.value||!p.value||!a.value){T.showAlert("Mahsulot tanlang va ma'lumotlarni to'ldiring");return}
+T.sendData(JSON.stringify({o,n:n.value,p:p.value,a:a.value}))};
+</script></body></html>
