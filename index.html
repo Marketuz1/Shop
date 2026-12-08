@@ -1,18 +1,30 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>Shop</title>
-<style>body{font-family:sans-serif;margin:0;padding:12px 12px 90px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}h3{margin:16px 0 6px}.r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #8884}.q button{width:34px;height:34px;font-size:18px;border:0;border-radius:8px}.q span{display:inline-block;min-width:26px;text-align:center}input{width:100%;box-sizing:border-box;padding:10px;margin:4px 0;font-size:16px}#b{position:fixed;bottom:0;left:0;right:0;padding:14px;border:0;background:#2481cc;color:#fff;font-size:17px}</style></head><body>
-<div id="l"></div>
+<style>body{font-family:sans-serif;margin:0;padding:0 12px 90px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}
+#top{position:sticky;top:0;z-index:5;padding:10px 0;background:var(--tg-theme-bg-color,#fff)}
+#s{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #8886;border-radius:10px;background:transparent;color:inherit}
+.c{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #8884}
+.c img,.ph{width:80px;height:80px;object-fit:cover;border-radius:10px;background:#8883;flex:none}
+.i{flex:1}.q{white-space:nowrap}.q button{width:34px;height:34px;font-size:18px;border:0;border-radius:8px}.q span{display:inline-block;min-width:26px;text-align:center}
+input.f{width:100%;box-sizing:border-box;padding:10px;margin:4px 0;font-size:16px}
+#b{position:fixed;bottom:0;left:0;right:0;padding:14px;border:0;background:#2481cc;color:#fff;font-size:17px}</style></head><body>
+<div id="top"><input id="s" placeholder="🔍 Mahsulot nomi bo'yicha qidirish"></div>
+<div id="l">Yuklanmoqda...</div>
 <h3>Ma'lumotlaringiz</h3>
-<input id="n" placeholder="Ism"><input id="p" placeholder="Telefon" type="tel"><input id="a" placeholder="Manzil">
+<input class="f" id="n" placeholder="Ism"><input class="f" id="p" placeholder="Telefon" type="tel"><input class="f" id="a" placeholder="Manzil">
 <button id="b">Buyurtma berish</button>
 <script>
 const T=window.Telegram.WebApp;T.expand();
-const D=[["Mahsulotlar",[["Sim 2.5mm (metr)",5000],["Rozetka",15000]]],["Xizmatlar",[["O'rnatish",100000],["Yetkazib berish",30000]]]];
-const c={};let h="";
-D.forEach(([g,it],i)=>{h+="<h3>"+g+"</h3>";it.forEach(([m,pr],j)=>{const k=i+"_"+j;c[k]=0;h+=`<div class=r><div>${m}<br><small>${pr} so'm</small></div><div class=q><button onclick="s('${k}',-1)">-</button><span id=q${k}>0</span><button onclick="s('${k}',1)">+</button></div></div>`})});
-l.innerHTML=h;
-function s(k,d){c[k]=Math.max(0,c[k]+d);document.getElementById("q"+k).textContent=c[k];t()}
-function t(){let x=0;for(const k in c){const[i,j]=k.split("_");x+=c[k]*D[i][1][j][1]}b.textContent="Buyurtma berish — "+x+" so'm"}
-b.onclick=()=>{const o=[];for(const k in c)if(c[k]){const[i,j]=k.split("_"),e=D[i][1][j];o.push({n:e[0],p:e[1],q:c[k],g:D[i][0]})}
+let P=[],c={};
+const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const e=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+fetch("products.json?t="+Date.now()).then(r=>r.json()).then(d=>{P=d;draw()}).catch(()=>{l.textContent="Mahsulotlar yuklanmadi"});
+function draw(){const f=s.value.toLowerCase();
+l.innerHTML=P.filter(x=>x.n.toLowerCase().includes(f)).map(x=>{const n=c[x.id]||0,out=x.q<1;
+return `<div class="c">${x.img?`<img src="${e(x.img)}">`:`<div class="ph"></div>`}<div class="i"><b>${e(x.n)}</b><br>${fmt(x.p)} so'm<br><small>${out?"Tugagan":"Qoldi: "+x.q}</small></div>${out?"":`<div class="q"><button onclick="a(${x.id},-1)">-</button><span>${n}</span><button onclick="a(${x.id},1)">+</button></div>`}</div>`}).join("")||"<p>Hech narsa topilmadi</p>"}
+function a(id,d){const x=P.find(i=>i.id==id);c[id]=Math.min(x.q,Math.max(0,(c[id]||0)+d));draw();tot()}
+function tot(){let t=0;P.forEach(x=>t+=(c[x.id]||0)*x.p);b.textContent="Buyurtma berish — "+fmt(t)+" so'm"}
+s.oninput=draw;
+b.onclick=()=>{const o=P.filter(x=>c[x.id]).map(x=>({id:x.id,q:c[x.id]}));
 if(!o.length||!n.value||!p.value||!a.value){T.showAlert("Mahsulot tanlang va ma'lumotlarni to'ldiring");return}
 T.sendData(JSON.stringify({o,n:n.value,p:p.value,a:a.value}))};
 </script></body></html>
