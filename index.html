@@ -10,7 +10,7 @@ input.f{width:100%;box-sizing:border-box;padding:10px;margin:4px 0;font-size:16p
 <div id="top"><input id="s" placeholder="🔍 Mahsulot nomi bo'yicha qidirish"></div>
 <div id="l">Yuklanmoqda...</div>
 <h3>Ma'lumotlaringiz</h3>
-<input class="f" id="n" placeholder="Ism"><input class="f" id="p" placeholder="Telefon" type="tel"><input class="f" id="a" placeholder="Manzil">
+<input class="f" id="n" placeholder="Ism"><input class="f" id="p" placeholder="Telefon" type="tel"><input class="f" id="a" placeholder="Manzil"><input class="f" id="tx" placeholder="Taksi raqami (ixtiyoriy)">
 <button id="b">Buyurtma berish</button>
 <script>
 const T=window.Telegram.WebApp;T.expand();
@@ -26,5 +26,5 @@ function tot(){let t=0;P.forEach(x=>t+=(c[x.id]||0)*x.p);b.textContent="Buyurtma
 s.oninput=draw;
 b.onclick=()=>{const o=P.filter(x=>c[x.id]).map(x=>({id:x.id,q:c[x.id]}));
 if(!o.length||!n.value||!p.value||!a.value){T.showAlert("Mahsulot tanlang va ma'lumotlarni to'ldiring");return}
-T.sendData(JSON.stringify({o,n:n.value,p:p.value,a:a.value}))};
+T.sendData(JSON.stringify({o,n:n.value,p:p.value,a:a.value,t:tx.value}))};
 </script></body></html>
